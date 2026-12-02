@@ -41,7 +41,12 @@
 
   <fieldset>
     <legend data-i18n="filterActions"></legend>
-    <label class="option"><span data-i18n="filterLabel"></span> <select id="label"></select></label>
+    <label class="option"><span id="labelCaption" data-i18n="filterLabel"></span>
+      <span class="label-picker">
+        <input id="labelSearch" type="search" data-i18n-placeholder="filterLabelSearch" autocomplete="off">
+        <select id="label" aria-labelledby="labelCaption"></select>
+      </span>
+    </label>
     <label class="option"><span data-i18n="filterCategory"></span> <select id="category"></select></label>
     <label><input id="archive" type="checkbox"> <span data-i18n="filterArchive"></span></label>
     <label class="inline"><input id="read" type="checkbox"> <span data-i18n="actionRead"></span></label>

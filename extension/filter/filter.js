@@ -36,6 +36,7 @@ const CATEGORY_IDS = ["PERSONAL", "SOCIAL", "PROMOTIONS", "UPDATES", "FORUMS"].m
 
 let proposal = null;
 let labelsById = new Map();
+let userLabels = [];
 
 const send = request => browser.runtime.sendMessage({ ...request, proposalId });
 
@@ -344,13 +345,24 @@ function addSelectOption(select, value, text) {
   select.append(option);
 }
 
+function filterLabelOptions(selectedId = element("label").value) {
+  const select = element("label");
+  const search = element("labelSearch").value.trim().toLowerCase();
+  select.replaceChildren();
+  addSelectOption(select, "", translate("filterNoLabel"));
+  for (const label of userLabels) {
+    if (label.id === selectedId || label.name.toLowerCase().includes(search)) {
+      addSelectOption(select, label.id, label.name);
+    }
+  }
+  select.value = selectedId;
+}
+
 function fillActionControls(action, labelId) {
-  addSelectOption(element("label"), "", translate("filterNoLabel"));
-  const userLabels = proposal.labels
+  userLabels = proposal.labels
     .filter(label => label.type === "user")
     .sort((first, second) => first.name.localeCompare(second.name));
-  userLabels.forEach(label => addSelectOption(element("label"), label.id, label.name));
-  element("label").value = labelId ?? "";
+  filterLabelOptions(labelId ?? "");
 
   addSelectOption(element("category"), "", translate("filterNoCategory"));
   CATEGORY_IDS.forEach(id => addSelectOption(element("category"), id, translate(`sys${id}`)));
@@ -499,7 +511,19 @@ function setUpListeners() {
     refreshQuery();
   });
   element("query").addEventListener("input", refreshChecks);
-  for (const id of ["label", "category", ...Object.keys(ACTION_BOXES)]) {
+  element("labelSearch").addEventListener("input", () => filterLabelOptions());
+  element("labelSearch").addEventListener("keydown", event => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      element("label").focus();
+    }
+  });
+  element("label").addEventListener("change", () => {
+    element("labelSearch").value = "";
+    filterLabelOptions();
+    renderRelatedFilters();
+  });
+  for (const id of ["category", ...Object.keys(ACTION_BOXES)]) {
     element(id).addEventListener("change", renderRelatedFilters);
   }
   element("analyze").addEventListener("click", analyzeOverlaps);

@@ -96,6 +96,7 @@
   "filterAllFields": {"message": "All address fields"},
   "filterActions": {"message": "Actions"},
   "filterLabel": {"message": "Label"},
+  "filterLabelSearch": {"message": "Search labels…"},
   "filterNoLabel": {"message": "(no label)"},
   "filterCategory": {"message": "Category"},
   "filterNoCategory": {"message": "(unchanged)"},

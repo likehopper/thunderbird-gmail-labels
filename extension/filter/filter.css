@@ -107,6 +107,19 @@ select {
   min-width: 0;
 }
 
+.label-picker {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.label-picker input,
+.label-picker select {
+  box-sizing: border-box;
+  width: 100%;
+}
+
 #allFields {
   margin-top: 4px;
 }

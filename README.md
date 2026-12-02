@@ -87,8 +87,8 @@ is added from the bar or the button:
   operator, which Google does not document but Gmail recognizes.
 - **The resulting Gmail search stays editable**, and the number of matching messages
   is shown for the whole mailbox and for the inbox.
-- **Actions**: the label, plus optional ones (category, skip the inbox, mark as read,
-  star, important, never spam, delete).
+- **Actions**: search the label list by name to find a folder, plus optional ones
+  (category, skip the inbox, mark as read, star, important, never spam, delete).
 - **Checks as you type**: an identical filter blocks the creation; a filter that
   already covers this search, or shares a term with it, is shown, and can be opened or
   extended (*Add to this filter*). A preview shows the last matching messages and the

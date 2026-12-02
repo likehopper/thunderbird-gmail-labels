@@ -96,6 +96,7 @@
   "filterAllFields": {"message": "Tous les champs d'adresse"},
   "filterActions": {"message": "Actions"},
   "filterLabel": {"message": "Libellé"},
+  "filterLabelSearch": {"message": "Rechercher un libellé…"},
   "filterNoLabel": {"message": "(aucun libellé)"},
   "filterCategory": {"message": "Catégorie"},
   "filterNoCategory": {"message": "(inchangée)"},
